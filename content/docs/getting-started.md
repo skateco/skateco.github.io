@@ -36,9 +36,13 @@ sind create --ssh-private-key ~/.ssh/<some-private-ssh-key> --ssh-public-key ~/.
 > To do this normally you have to run the following:
 > 
 > ```shell
-> skate create cluster my-cluster --default-user <valid ssh user> --default-key ~/.ssh/<some ssh public key>
+> skate create cluster my-cluster --default-user <valid ssh user> --default-key ~/.ssh/<some ssh public key> \
+>   --admin-user <ssh user with sudo> --admin-key ~/.ssh/<some ssh public key>
 > skate config use-context my-cluster
 > ```
+>
+> The default user and key are used for deploys; the admin user and key for node setup, and they need a sudo password.
+> See [Security](../security/#node-access).
 >
 > **_NOTE:_**
 > If you don't specify `--default-key` (or `--key` when doing `skate create node`) skate will check the ssh agent for identities
