@@ -81,6 +81,18 @@ use the admin credential (it asks for the sudo password):
 skate get secret test -n my-app --show-values
 ```
 
+### Volume moves
+
+Moving a [`skate-movable` volume](../components/persistent-volumes/#moving-volumes) streams
+it directly from its home node to the target node over SSH. The home node signs in to the
+target as the deploy user with the cluster's deploy key, through the `skate` you're running:
+the home node relays the login's challenge back over its connection to `skate`, which signs
+it once. The key never leaves your machine (it can be in a key file or your ssh-agent), and
+no node's `authorized_keys` changes.
+
+`skate` can't tell which node that one login is really for: it trusts the home node to use
+it for the target it named.
+
 ## Workload isolation
 
 Skate runs pods with rootful podman, but each pod gets its own user namespace by default
