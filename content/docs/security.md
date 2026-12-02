@@ -6,23 +6,20 @@ type = 'docs'
 prev = 'components/'
 +++
 
-Skate separates who can deploy from who can administer a node, isolates every pod in its
-own user namespace, and checks each pod against a per-node admission policy before it
-starts.
+- Deploying and administering nodes use separate credentials.
+- Every pod runs in its own user namespace.
+- Host privileges need an explicit per-namespace grant.
 
 <!--more-->
 
 ## Node access
 
-Skate uses two sets of SSH credentials:
+### Credentials
 
-- **Deploy credentials** for routine work like `skate apply`, `skate delete` and `skate get`.
-  These are the cluster's `default-user` and `default-key`; per-node `user` and `key`
-  override them.
-- **Admin credentials** for node administration. These are `admin-user` and `admin-key`,
-  with optional per-node `admin-user` and `admin-key` overrides.
-
-Set both when you create the cluster:
+| | Used for | Config |
+|---|---|---|
+| **Deploy** | `apply`, `delete`, `get` | `default-user`, `default-key` (per node: `user`, `key`) |
+| **Admin** | node setup and admin operations | `admin-user`, `admin-key` (per node: same names) |
 
 ```shell
 skate create cluster my-cluster \
@@ -30,52 +27,39 @@ skate create cluster my-cluster \
   --admin-user admin --admin-key ~/.ssh/admin_ed25519
 ```
 
-If no admin credential is configured, Skate falls back to the deploy credential and
-prints a warning. Older configuration files remain valid.
+Without admin credentials, Skate uses the deploy ones and prints a warning.
 
-### The deploy path
+### Deploy path
 
-Deploy keys live in the `skate-deploy` account's `authorized_keys` with a forced command,
-which node setup generates:
-
-```text
-restrict,command="skatelet gateway-client --id <name>" <key>
-```
-
-The gateway accepts one allowlisted request through a root-owned socket. No deploy-path
-operation ever runs caller-controlled code as the deploy user.
-
-The `skate` namespace, where Skate's own coredns and ingress run, is admin-only: deploy
-credentials can't apply, delete or create jobs there.
+- Deploy keys are restricted to a forced command (node setup adds it):
+  ```text
+  restrict,command="skatelet gateway-client --id <name>" <key>
+  ```
+- The gateway only accepts allowlisted requests; deploys never run your code as the deploy user.
+- The `skate` namespace (coredns, ingress) is admin-only.
 
 ### The sudo password
 
-Admin operations elevate with `sudo` on the admin account, so that account needs a sudo
-password; `NOPASSWD` sudo is refused. The admin operations are:
+The admin account needs a sudo password (`NOPASSWD` is refused). Skate prompts once per
+command for:
 
-- `skate create node` and `skate upgrade node`
-- `apply` and `delete` in the `skate` namespace, and applying StorageClasses
-- `skate rollout` and `skate cluster reschedule`
+- `skate create node`, `skate upgrade node`
+- `apply`/`delete` in the `skate` namespace, and StorageClasses
+- `skate rollout`, `skate cluster reschedule`
 - `skate get secret --show-values`
 
-Skate prompts for the password on the terminal once per command, and asks again if sudo
-rejects it.
-
-For automation, the global `--sudo-password-stdin` flag reads the password from the first
-line of stdin instead. Anything after the first line is left for the command, so
-`skate apply -f -` takes the password line followed by the manifests:
+For automation, pass it as the first line of stdin with `--sudo-password-stdin`. The rest of
+stdin goes to the command:
 
 ```shell
 printf '%s\n' "$PW" | skate create node --sudo-password-stdin --name node-1 ...
 ```
 
-A password sudo rejects is then an error, not a new prompt. Don't pass the password on
-the command line or in the environment.
+Don't pass the password as an argument or environment variable.
 
-### Secrets are redacted on the deploy path
+### Secrets
 
-Secrets read over the deploy path show every value as `<redacted>`. To read the values,
-use the admin credential (it asks for the sudo password):
+Secret values show as `<redacted>` on the deploy path. To see them (asks for the sudo password):
 
 ```shell
 skate get secret test -n my-app --show-values
@@ -83,63 +67,57 @@ skate get secret test -n my-app --show-values
 
 ### Volume moves
 
-Moving a [`skate-movable` volume](../components/persistent-volumes/#moving-volumes) streams
-it directly from its home node to the target node over SSH. The home node signs in to the
-target as the deploy user with the cluster's deploy key, through the `skate` you're running:
-the home node relays the login's challenge back over its connection to `skate`, which signs
-it once. The key never leaves your machine (it can be in a key file or your ssh-agent), and
-no node's `authorized_keys` changes.
+[Moving a volume](../components/persistent-volumes/#moving-volumes) has the home node SSH to
+the target as the deploy user:
 
-`skate` can't tell which node that one login is really for: it trusts the home node to use
-it for the target it named.
+- The home node relays the login challenge to your `skate`, which signs it once.
+- The deploy key never leaves your machine (key file or ssh-agent works).
+- No `authorized_keys` change on any node.
+- `skate` trusts the home node to use that login only for the target it named.
 
 ## Workload isolation
 
-Skate runs pods with rootful podman, but each pod gets its own user namespace by default
-(`podman kube play --userns=auto`). Root inside a container maps to an unprivileged host
-UID taken from the `containers` user's range in `/etc/subuid` and `/etc/subgid`, and no two
-pods share a range. `skate create node` creates the `containers` user and allocates that
-range (1,000,000 IDs, above every existing entry).
-
-Pods that mount a [PersistentVolumeClaim](../components/persistent-volumes/) get a fixed
-UID block instead, so they can keep writing their volume's files across restarts.
+- Pods run under rootful podman with `--userns=auto`: container root maps to an
+  unprivileged host UID.
+- UIDs come from the `containers` user's 1,000,000-ID range in `/etc/subuid` and
+  `/etc/subgid`, created by `skate create node`. No two pods share a range.
+- Pods with a [PVC](../components/persistent-volumes/#ownership) get a fixed UID block instead.
 
 {{< callout type="warning" >}}
-Under `--userns=auto`, container root can't write files owned by host root. Data written
-by skate versions before v1.0, and root-owned host paths, isn't writable by isolated pods.
+Isolated pods can't write root-owned files, including data from skate before v1.0.
 Clusters from v0.5.x must be recreated; see
 [UPGRADING.md](https://github.com/skateco/skate/blob/main/UPGRADING.md).
 {{< /callout >}}
 
-## Host privileges need a grant
+## Host privileges
 
-Each node checks every pod against an admission policy before it starts it. A pod that
-asks for a host privilege its namespace isn't granted is rejected, and the error names the
-missing grant and the policy file.
+Each node checks every pod against its admission policy. A pod asking for an ungranted
+privilege is rejected, naming the missing grant.
 
-A pod runs in the host user namespace (`--userns=host`, so container root is host root)
-only when it is admitted and asks for at least one of:
+### Host user namespace
 
-- `securityContext.privileged: true` on any container
+An admitted pod runs as host root (`--userns=host`) only if it asks for any of:
+
+- `securityContext.privileged: true`
 - `hostNetwork`, `hostPID` or `hostIPC`
 - `hostUsers: true`
-- a `hostPath` mounted read-write (including `DirectoryOrCreate` and `FileOrCreate`)
+- a read-write `hostPath`
 
-Everything else, including a pod whose only host privilege is a read-only `hostPath`, runs
-with `--userns=auto`. Capabilities, sysctls and seccomp/AppArmor/SELinux overrides need
-grants too, but don't by themselves give host identity. Skate never uses `:U` or idmapped
-mounts, so mounting a host path never changes the ownership of host files.
+Everything else, including read-only `hostPath`s, stays on `--userns=auto`. Host path
+ownership is never changed (no `:U` or idmapped mounts).
 
-### The policy
+### Grants
 
-The policy is `/etc/skate/policy.yaml` on each node, owned by root. If the file is missing,
-the node uses the built-in
-[default policy](https://github.com/skateco/skate/blob/main/src/resources/default-policy.yaml):
-the `skate` namespace gets `hostNetwork` and the `/var/lib/skate/dns` and
-`/var/lib/skate/ingress` host paths that coredns and the ingress need, and every other
-namespace gets nothing.
+- `hostNetwork`, `hostPID`, `hostIPC`, `hostUsers`, `privileged`
+- `hostPath`: a `prefix`, optionally `readOnly: true`
+- `capabilities` (eg `[NET_ADMIN]`), `sysctls` (eg `[net.core.somaxconn]`)
+- `seccompUnconfined`, `appArmorUnconfined`, `seLinuxOptions`, `unmaskedProcMount`
 
-A policy file looks like this:
+Podman annotations (`io.podman.annotations.*`) are always rejected.
+
+### The policy file
+
+`/etc/skate/policy.yaml` on each node, owned by root:
 
 ```yaml {filename="/etc/skate/policy.yaml"}
 version: 1
@@ -150,29 +128,23 @@ namespaces:
     hostPath:
       - prefix: /var/lib/skate/dns
       - prefix: /var/lib/skate/ingress
-  # node-exporter style monitoring: reads /proc, keeps its own user namespace
-  monitoring:
+  monitoring:            # reads /proc, keeps its own user namespace
     hostPath:
       - prefix: /proc
         readOnly: true
-  # writes backups to the host, so runs as host root
-  backup:
+  backup:                # writes to the host, so runs as host root
     hostPath:
       - prefix: /srv/backups
 ```
 
-A namespace's entry replaces `defaults`; it isn't merged with it. A `hostPath` grant covers
-every path under its `prefix`; with `readOnly: true` it covers read-only mounts only.
+- Missing file: the [built-in default](https://github.com/skateco/skate/blob/main/src/resources/default-policy.yaml)
+  grants only the `skate` namespace.
+- A namespace's entry replaces `defaults`; it isn't merged.
 
-The other grants are `privileged`, `hostPID`, `hostIPC`, `hostUsers`, `capabilities` (eg
-`[NET_ADMIN]`), `sysctls` (eg `[net.core.somaxconn]`), `seccompUnconfined`,
-`appArmorUnconfined`, `seLinuxOptions` and `unmaskedProcMount`. Podman annotations
-(`io.podman.annotations.*` and similar) are always rejected.
+### Granting from the cluster config
 
-### Granting namespaces from the cluster config
-
-Rather than editing each node's policy file, add a `policy` map to the cluster in
-`~/.skate/config.yaml`. Each value uses the grant fields above:
+Instead of editing each node, add a `policy` map to the cluster in `~/.skate/config.yaml`,
+then re-run `skate create node`:
 
 ```yaml {filename="~/.skate/config.yaml"}
 clusters:
@@ -182,19 +154,15 @@ clusters:
       hostPath:
       - prefix: /proc
         readOnly: true
-    backup:
-      hostPath:
-      - prefix: /srv/backups
   nodes: []
 ```
 
-These grants are merged with the shipped `skate` entry. `skate` and `defaults` are
-reserved and can't be configured, and unlisted namespaces stay default-deny. Re-run
-`skate create node` to install policy changes on each node.
+- `skate` and `defaults` are reserved.
+- Unlisted namespaces get nothing.
 
 ## Minimum versions
 
-Nodes need podman 4.9.3 or newer and Linux kernel 6.8 or newer (the tested Ubuntu 24.04
-baseline). `skate create node` checks the kernel and any installed podman before it changes
-anything on the node, and checks a podman it installs itself right after. Either check
-fails with the installed and minimum versions.
+- podman 4.9.3+
+- Linux kernel 6.8+ (Ubuntu 24.04 baseline)
+
+`skate create node` checks both before changing the node.
