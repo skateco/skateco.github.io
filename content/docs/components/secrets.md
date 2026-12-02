@@ -23,6 +23,16 @@ EOF
 
 `podman kube play` actually stores the full yaml as the secret value, and supports injecting or mounting secrets into containers.
 
+## Reading secrets
+
+`skate get secret` over the deploy credentials shows every value as `<redacted>`. To see the
+values, add `--show-values`; that goes over the admin credentials and asks for the sudo
+password. See [Security](../../security/#node-access).
+
+```shell
+skate get secret test -n my-app --show-values
+```
+
 ## Injecting secrets
 
 Secrets within the same namespace can be injected via:

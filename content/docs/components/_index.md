@@ -18,6 +18,7 @@ Explore the following sections to learn how to use Skate:
 {{< card link="deployments" title="Deployments" icon="view-boards" >}}
 {{< card link="daemonsets" title="Daemonsets" icon="server" >}}
 {{< card link="ingress" title="Ingress" icon="cloud-upload" >}}
+{{< card link="persistent-volumes" title="Persistent Volumes" icon="database" >}}
 {{< card link="secrets" title="Secrets" icon="eye-off" >}}
 {{< card link="services" title="Services" icon="share" >}}
 {{< /cards >}}
