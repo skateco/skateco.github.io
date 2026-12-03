@@ -3,6 +3,7 @@ title = 'ConfigMaps'
 date = 2026-12-03T00:00:00+01:00
 draft = false
 type="docs"
+weight = 1
 +++
 
 {{< callout type="info" >}}
