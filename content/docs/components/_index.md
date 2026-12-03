@@ -14,6 +14,7 @@ Explore the following sections to learn how to use Skate:
 <!--more-->
 
 {{< cards >}}
+{{< card link="configmaps" title="ConfigMaps" icon="document-text" >}}
 {{< card link="cronjobs" title="Cronjobs" icon="clock" >}}
 {{< card link="deployments" title="Deployments" icon="view-boards" >}}
 {{< card link="daemonsets" title="Daemonsets" icon="server" >}}
