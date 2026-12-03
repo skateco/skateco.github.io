@@ -3,11 +3,8 @@ title = 'Persistent Volumes'
 date = 2026-12-02T09:00:00+01:00
 draft = false
 type="docs"
+weight = 6
 +++
-
-{{< callout type="info" >}}
-Needs skate v1.5.0 or newer on the CLI and every node (`skate upgrade node`).
-{{< /callout >}}
 
 Skate tracks volumes as `PersistentVolumeClaim` (PVC) resources.
 

@@ -3,6 +3,7 @@ title = 'Ingress'
 date = 2024-09-13T12:58:09+02:00
 draft = false
 type="docs"
+weight = 5
 +++
 
 Skate automatically runs an [ingress container](https://github.com/skateco/skate/tree/main/images/nginx-ingress) on every node.
