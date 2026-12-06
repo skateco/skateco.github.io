@@ -4,6 +4,7 @@ date = 2026-12-02T09:00:00+01:00
 draft = false
 type = 'docs'
 prev = 'components/'
+next = 'web-ui'
 +++
 
 - Deploying and administering nodes use separate credentials.
