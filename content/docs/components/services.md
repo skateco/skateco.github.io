@@ -64,6 +64,7 @@ spec:
 
 - The port is in `30000-32767` and is the same on every node.
 - Without `nodePort`, skate picks the lowest free port. A re-apply keeps it.
+- A node port that another Service uses is refused.
 - TCP only. `type: LoadBalancer` and `type: ExternalName` are refused.
 - The pods see the address of the node that got the connection, not the client's.
 - `skate get services` shows node ports as `5432:30432/TCP`.

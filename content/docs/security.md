@@ -2,6 +2,7 @@
 title = 'Security'
 date = 2026-12-02T09:00:00+01:00
 draft = false
+weight = 3
 type = 'docs'
 prev = 'components/'
 next = 'web-ui'
@@ -74,7 +75,7 @@ is refused, and both fingerprints are shown.
 `skate create node` pins the key:
 
 - with `--host-key-fingerprint SHA256:...`, only a key with that fingerprint;
-- else from `~/.ssh/known_hosts`, without asking;
+- else from `~/.ssh/known_hosts`, without asking (a different key listed there is refused);
 - else it shows the fingerprint and asks. Without a terminal (CI), it pins the key and says so.
 
 ```shell

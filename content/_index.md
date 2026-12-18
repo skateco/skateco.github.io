@@ -36,7 +36,7 @@ curl -sL \
   | bash
 
 # create a cluster and add a node
-skate create cluster my-cluster --default-user deploy --admin-user admin
+skate create cluster my-cluster --default-user skate-deploy --admin-user admin
 skate create node --name node-1 --subnet-cidr 20.1.0.0/16 --host 10.0.0.1
 
 # deploy a normal kubernetes manifest
@@ -68,6 +68,6 @@ skate get pods
 <div class="home-section">
   <h2>A web UI for your cluster</h2>
   <p class="home-lead">Run <code>skate ui --open</code> to see your cluster in the browser. It needs nothing extra on the nodes.</p>
-  <img class="home-screenshot" src="images/web-ui-overview.png" alt="The skate web UI's overview page">
+  <img class="home-screenshot" width="2560" height="1440" src="images/web-ui-overview.png" alt="The skate web UI's overview page">
   <a class="home-link" href="docs/web-ui">Read about the web UI</a>
 </div>

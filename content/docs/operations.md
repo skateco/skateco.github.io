@@ -4,6 +4,8 @@ date = 2026-12-18T00:00:00+01:00
 draft = false
 type = 'docs'
 prev = 'web-ui'
+next = false
+weight = 5
 +++
 
 Upgrade, drain and rebalance nodes, see resource usage, and back up a cluster.
@@ -73,7 +75,7 @@ Uncordoning doesn't move pods back. To spread each Deployment's replicas evenly 
 skate cluster reschedule --rebalance
 ```
 
-- A node runs at most `ceil(replicas / nodes)` replicas of a Deployment.
+- A node runs at most `ceil(replicas / schedulable nodes)` replicas of a Deployment.
 - Replicas that mount PVCs stay with their volumes.
 
 ## Resource usage

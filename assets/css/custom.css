@@ -61,6 +61,7 @@ html.dark .home-section .home-lead {
 
 .home-screenshot {
   width: 100%;
+  height: auto;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 0.75rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
@@ -73,6 +74,7 @@ html.dark .home-screenshot {
 .home-section a.home-link {
   display: inline-block;
   margin-top: 1rem;
+  color: hsl(var(--primary-hue) var(--primary-saturation) 45%);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

@@ -28,6 +28,9 @@ spec:
       containers:
       - name: postgres
         image: postgres:17
+        env:
+        - name: POSTGRES_PASSWORD
+          value: example   # use a Secret in production
         volumeMounts:
         - name: data
           mountPath: /var/lib/postgresql/data

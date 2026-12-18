@@ -23,7 +23,7 @@ Deploy to skate using the same k8s manifests you already know, but skip the enor
 - **Isolated by default** - Every pod runs in its own user namespace, and host privileges need an explicit per-namespace grant.
 - **Persistent volumes** - PersistentVolumeClaims keep a pod's data on its node, with stable file ownership across restarts.
 - **Service discovery** - Every Service gets a cluster IP and a DNS name. NodePort Services are reachable from outside.
-- **Multi-host** - Pods spread across nodes. Drain a node, and its pods move to the others.
+- **Multi-host** - Pods spread across nodes. Drain a node, and its Deployments move to the others.
 - **Web UI** - `skate ui` shows your cluster in the browser, from your own machine.
 
 ## Supported platforms
