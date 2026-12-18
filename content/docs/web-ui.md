@@ -4,6 +4,7 @@ date = 2026-12-06T21:30:00+01:00
 draft = false
 type = 'docs'
 prev = 'security'
+next = 'operations'
 +++
 
 `skate ui` serves a web UI for your cluster from your own machine. It needs nothing extra on the nodes.

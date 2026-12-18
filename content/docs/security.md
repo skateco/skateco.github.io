@@ -66,6 +66,25 @@ Secret values show as `<redacted>` on the deploy path. To see them (asks for the
 skate get secret test -n my-app --show-values
 ```
 
+### Node host keys
+
+Skate pins each node's SSH host key in the cluster config. A node that presents another key
+is refused, and both fingerprints are shown.
+
+`skate create node` pins the key:
+
+- with `--host-key-fingerprint SHA256:...`, only a key with that fingerprint;
+- else from `~/.ssh/known_hosts`, without asking;
+- else it shows the fingerprint and asks. Without a terminal (CI), it pins the key and says so.
+
+```shell
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub        # on the node: print its fingerprint
+skate cluster pin-host-keys                             # pin nodes added before pinning existed
+skate cluster pin-host-keys --node node-1 --replace     # after reinstalling a node
+```
+
+Share the cluster config with the keys already pinned, so no developer's first connection decides.
+
 ### Volume moves
 
 [Moving a volume](../components/persistent-volumes/#moving-volumes) has the home node SSH to

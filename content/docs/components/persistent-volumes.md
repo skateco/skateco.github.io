@@ -143,7 +143,10 @@ restarts (other pods get a fresh range each time, see
 - Each PVC is a podman volume named `skate-<namespace>_<claim>`.
 - Each Deployment replica gets its own: `skate-<namespace>_<claim>_<replica>`.
 - A pod can only mount volumes in its own namespace.
-- Claims in DaemonSets and CronJobs aren't PVCs yet; they mount a plain podman volume.
+- A StatefulSet's `volumeClaimTemplates` make one PVC per pod. See [StatefulSets](../statefulsets/#keeping-data).
+- A CronJob's claims are PVCs. See [CronJobs](../cronjobs/#volumes).
+- Claims in DaemonSets aren't PVCs, because a PVC lives on one node. They mount a plain podman
+  volume named after the `claimName`, and `skate apply` prints a warning.
 
 ## Commands
 

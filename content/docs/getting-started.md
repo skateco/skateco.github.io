@@ -120,8 +120,8 @@ EOF
 ```shell   
 skate get service
 
-NAMESPACE  NAME   CLUSTERIP  EXTERNALIP  PORTS  AGE 
-my-app     nginx  -          -           80     10s 
+NAMESPACE  NAME   TYPE       CLUSTERIP     EXTERNALIP  PORTS  AGE
+my-app     nginx  ClusterIP  10.30.142.7   -           80     10s
 ```
 
 And finally an ingress:

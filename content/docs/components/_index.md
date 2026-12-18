@@ -22,4 +22,5 @@ Explore the following sections to learn how to use Skate:
 {{< card link="persistent-volumes" title="Persistent Volumes" icon="database" >}}
 {{< card link="secrets" title="Secrets" icon="eye-off" >}}
 {{< card link="services" title="Services" icon="share" >}}
+{{< card link="statefulsets" title="StatefulSets" icon="database" >}}
 {{< /cards >}}
