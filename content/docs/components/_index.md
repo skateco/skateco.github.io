@@ -2,6 +2,7 @@
 title = 'Components'
 date = 2024-09-04T14:19:20+02:00
 draft = false
+weight = 2
 type = 'docs'
 prev = 'getting-started'
 next = 'components/'
@@ -22,4 +23,5 @@ Explore the following sections to learn how to use Skate:
 {{< card link="persistent-volumes" title="Persistent Volumes" icon="database" >}}
 {{< card link="secrets" title="Secrets" icon="eye-off" >}}
 {{< card link="services" title="Services" icon="share" >}}
+{{< card link="statefulsets" title="StatefulSets" icon="database" >}}
 {{< /cards >}}

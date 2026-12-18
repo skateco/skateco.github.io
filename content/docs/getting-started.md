@@ -2,6 +2,7 @@
 title = 'Getting Started'
 date = 2024-09-04T14:15:24+02:00
 draft = false
+weight = 1
 type = 'docs'
 prev = '/'
 next = 'components/'
@@ -120,8 +121,8 @@ EOF
 ```shell   
 skate get service
 
-NAMESPACE  NAME   CLUSTERIP  EXTERNALIP  PORTS  AGE 
-my-app     nginx  -          -           80     10s 
+NAMESPACE  NAME   TYPE       CLUSTERIP     EXTERNALIP  PORTS  AGE
+my-app     nginx  ClusterIP  10.30.142.7   -           80     10s
 ```
 
 And finally an ingress:

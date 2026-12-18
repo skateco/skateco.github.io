@@ -32,7 +32,22 @@ spec:
 EOF
 ```
 
-You can manually triger an already created cronjob:
+You can manually trigger an already created cronjob:
 ```shell
 skate create job -n my-app --from=cronjob/test burner
 ```
+
+## Suspending
+
+`spec.suspend: true` stops the timer and keeps the CronJob. Apply it again without
+`suspend` to resume the schedule.
+
+Unlike Kubernetes, suspending also stops an active run.
+
+## Volumes
+
+A CronJob's claims are [PVCs](../persistent-volumes/):
+
+- Every run mounts the same volume, with the same UID block.
+- The CronJob runs on the PVC's home node, or moves with `skate-movable` volumes like a pod.
+- A PVC that a CronJob mounts can't be deleted, even between runs.

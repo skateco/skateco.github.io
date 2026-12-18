@@ -22,6 +22,25 @@ Deploy to skate using the same k8s manifests you already know, but skip the enor
 - **Battery-included** - Ingress resources get LetsEncrypt TLS by default.
 - **Isolated by default** - Every pod runs in its own user namespace, and host privileges need an explicit per-namespace grant.
 - **Persistent volumes** - PersistentVolumeClaims keep a pod's data on its node, with stable file ownership across restarts.
+- **Service discovery** - Every Service gets a cluster IP and a DNS name. NodePort Services are reachable from outside.
+- **Multi-host** - Pods spread across nodes. Drain a node, and its Deployments move to the others.
+- **Web UI** - `skate ui` shows your cluster in the browser, from your own machine.
+
+## Supported platforms
+
+| | |
+|---|---|
+| **Nodes** | Ubuntu 24.04, Fedora 42 and 43, Fedora CoreOS stable (x86_64, aarch64) |
+| **CLI** | macOS (aarch64), Linux (x86_64, aarch64) |
+
+Fedora CoreOS nodes must first rebase onto the skate image:
+
+```shell
+sudo rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/skateco/fcos-skate
+```
+
+You can deploy Pods, Deployments, StatefulSets, DaemonSets, CronJobs, Ingresses, Secrets,
+ConfigMaps, Services (ClusterIP and NodePort) and PersistentVolumeClaims.
 
 
 ## Install
@@ -47,5 +66,6 @@ Dive right into the following section to get started:
 {{< card link="components/persistent-volumes" title="Persistent Volumes" icon="database" subtitle="Keep data across pod restarts with PVCs" >}}
 {{< card link="security" title="Security" icon="shield-check" subtitle="Node access, the sudo password and workload isolation" >}}
 {{< card link="web-ui" title="Web UI" icon="desktop-computer" subtitle="See and manage your cluster in the browser" >}}
+{{< card link="operations" title="Operations" icon="cog" subtitle="Upgrade, drain and back up your cluster" >}}
 {{< /cards >}}
 
