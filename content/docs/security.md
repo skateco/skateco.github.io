@@ -2,9 +2,9 @@
 title = 'Security'
 date = 2026-12-02T09:00:00+01:00
 draft = false
-weight = 3
+weight = 4
 type = 'docs'
-prev = 'components/'
+prev = 'commands/'
 next = 'web-ui'
 +++
 
@@ -48,7 +48,8 @@ command for:
 - `skate create node`, `skate upgrade node`
 - `apply`/`delete` in the `skate` namespace, and StorageClasses
 - `skate rollout`, `skate cluster reschedule`
-- `skate get secret --show-values`
+- `skate get secret --show-values`, `skate edit secret`
+- `skate exec`
 
 For automation, pass it as the first line of stdin with `--sudo-password-stdin`. The rest of
 stdin goes to the command:
@@ -66,6 +67,8 @@ Secret values show as `<redacted>` on the deploy path. To see them (asks for the
 ```shell
 skate get secret test -n my-app --show-values
 ```
+
+[`skate edit secret`](../commands/edit/#secrets) shows the real values too, and never leaves them in a kept file.
 
 ### Node host keys
 

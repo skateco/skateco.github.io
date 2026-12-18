@@ -2,7 +2,7 @@
 title = 'Web UI'
 date = 2026-12-06T21:30:00+01:00
 draft = false
-weight = 4
+weight = 5
 type = 'docs'
 prev = 'security'
 next = 'operations'

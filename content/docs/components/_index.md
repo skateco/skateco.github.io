@@ -5,7 +5,7 @@ draft = false
 weight = 2
 type = 'docs'
 prev = 'getting-started'
-next = 'components/'
+next = 'commands/'
 [sidebar]
 open = true
 +++

@@ -34,6 +34,15 @@ password. See [Security](../../security/#node-access).
 skate get secret test -n my-app --show-values
 ```
 
+## Editing secrets
+
+`skate edit` shows the real values, base64-encoded in `data`, and applies your changes when you
+save. It also asks for the sudo password. See [Edit](../../commands/edit/#secrets).
+
+```shell
+skate edit secret test -n my-app
+```
+
 ## Injecting secrets
 
 Secrets within the same namespace can be injected via:
