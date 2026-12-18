@@ -5,7 +5,7 @@ draft = false
 type = 'docs'
 prev = 'web-ui'
 next = false
-weight = 5
+weight = 6
 +++
 
 Upgrade, drain and rebalance nodes, see resource usage, and back up a cluster.

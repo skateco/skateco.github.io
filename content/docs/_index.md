@@ -64,6 +64,7 @@ Dive right into the following section to get started:
 {{< cards >}}
 {{< card link="getting-started" title="Getting Started" icon="document-text" subtitle="Learn how to create a cluster using Skate" >}}
 {{< card link="components/persistent-volumes" title="Persistent Volumes" icon="database" subtitle="Keep data across pod restarts with PVCs" >}}
+{{< card link="commands" title="Commands" icon="terminal" subtitle="Edit resources and run commands in pods" >}}
 {{< card link="security" title="Security" icon="shield-check" subtitle="Node access, the sudo password and workload isolation" >}}
 {{< card link="web-ui" title="Web UI" icon="desktop-computer" subtitle="See and manage your cluster in the browser" >}}
 {{< card link="operations" title="Operations" icon="cog" subtitle="Upgrade, drain and back up your cluster" >}}
