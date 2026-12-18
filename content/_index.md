@@ -27,30 +27,47 @@ A lightweight, multi-host, daemonless mini-paas that supports deploying kubernet
 {{< hextra/hero-button text="Get Started" link="docs/getting-started" >}}
 </div>
 
+<div class="home-terminal">
 
-{{< hextra/feature-grid >}}
-{{< hextra/feature-card
-title="Simple"
-subtitle="Simple and easy to use, yet powerful and feature-rich."
-class="hx-aspect-auto md:hx-aspect-[1.1/1] max-md:hx-min-h-[340px]"
-image="images/hi5.png"
-imageClass="hx-top-[40%] hx-left-[24px] hx-w-[180%] sm:hx-w-[110%] dark:hx-opacity-80"
-style="background: radial-gradient(ellipse at 50% 80%,rgba(194,97,254,0.15),hsla(0,0%,100%,0));"
->}}
-{{< hextra/feature-card
-title="Manifests are all you need"
-subtitle="Deploy with k8s manifests. Use what you already know."
-class="hx-aspect-auto md:hx-aspect-[1.1/1] max-lg:hx-min-h-[340px]"
-image="images/k8s.png"
-imageClass="hx-top-[40%] hx-left-[36px] hx-w-[180%] sm:hx-w-[110%] dark:hx-opacity-80"
-style="background: radial-gradient(ellipse at 50% 80%,rgba(142,53,74,0.15),hsla(0,0%,100%,0));"
->}}
-{{< hextra/feature-card
-title="Low Resource"
-subtitle="No daemon, no control plane, leverages systemd ecosystem. Written in Rust."
-class="hx-aspect-auto md:hx-aspect-[1.1/1] max-md:hx-min-h-[340px]"
-image="images/cpu.png"
-imageClass="hx-top-[40%] hx-left-[36px] hx-w-[100%] sm:hx-w-[100%] dark:hx-opacity-80"
-style="background: radial-gradient(ellipse at 50% 80%,rgba(221,210,59,0.15),hsla(0,0%,100%,0));"
->}}
-{{< /hextra/feature-grid >}}
+```shell
+# install skate
+curl -sL \
+  https://raw.githubusercontent.com/skateco/skate/refs/heads/main/hack/install-skate.sh \
+  | bash
+
+# create a cluster and add a node
+skate create cluster my-cluster --default-user deploy --admin-user admin
+skate create node --name node-1 --subnet-cidr 20.1.0.0/16 --host 10.0.0.1
+
+# deploy a normal kubernetes manifest
+skate apply -f deployment.yaml
+
+skate get pods
+```
+
+</div>
+
+<div class="home-section home-features">
+  <div class="home-feature">
+    <span class="home-feature-icon">{{< icon name="sparkles" attributes="height=28" >}}</span>
+    <h3>Simple</h3>
+    <p>Simple and easy to use, yet powerful and feature-rich.</p>
+  </div>
+  <div class="home-feature">
+    <span class="home-feature-icon">{{< icon name="document-text" attributes="height=28" >}}</span>
+    <h3>Manifests are all you need</h3>
+    <p>Deploy with k8s manifests. Use what you already know.</p>
+  </div>
+  <div class="home-feature">
+    <span class="home-feature-icon">{{< icon name="chip" attributes="height=28" >}}</span>
+    <h3>Low resource</h3>
+    <p>No daemon, no control plane, leverages systemd ecosystem. Written in Rust.</p>
+  </div>
+</div>
+
+<div class="home-section">
+  <h2>A web UI for your cluster</h2>
+  <p class="home-lead">Run <code>skate ui --open</code> to see your cluster in the browser. It needs nothing extra on the nodes.</p>
+  <img class="home-screenshot" src="images/web-ui-overview.png" alt="The skate web UI's overview page">
+  <a class="home-link" href="docs/web-ui">Read about the web UI</a>
+</div>
